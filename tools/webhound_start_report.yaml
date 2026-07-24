@@ -1,0 +1,108 @@
+identity:
+  name: webhound_start_report
+  author: webhoundai
+  label:
+    en_US: Start Webhound Report
+description:
+  human:
+    en_US: Start a private, long-running cited report with an explicit dollar budget.
+  llm: >-
+    SPEND-BEARING. Start a private long-running report with Hound, Webhound's
+    research harness built with DeepSeek V4 Pro and GPT-5.4 across planning,
+    execution, verification, and assembly. The prompt defines what to research
+    and the dollar budget defines effort. Ask the user to approve the exact
+    budget before calling, then set confirm_spend=true. After starting, use
+    webhound_watch until done=true; output_ready=true alone is not completion.
+parameters:
+  - name: prompt
+    type: string
+    required: true
+    label:
+      en_US: Research prompt
+    human_description:
+      en_US: The question, scope, constraints, and desired report.
+    llm_description: >-
+      The research request. Include the question, scope, constraints, and
+      desired artifact. Minimum 8 characters.
+    form: llm
+  - name: budget
+    type: number
+    required: true
+    min: 1
+    max: 500
+    precision: 2
+    label:
+      en_US: Maximum budget (USD)
+    human_description:
+      en_US: The user-approved dollar cap for this investigation.
+    llm_description: >-
+      Required user-approved dollar budget from 1 to 500. Budget controls
+      research effort and caps financial exposure.
+    form: llm
+  - name: confirm_spend
+    type: boolean
+    required: true
+    label:
+      en_US: User approved budget
+    human_description:
+      en_US: Confirms that the user approved the exact dollar budget.
+    llm_description: >-
+      Set true only after the user explicitly approved the displayed dollar
+      budget. The adapter rejects the call otherwise.
+    form: llm
+  - name: title
+    type: string
+    required: false
+    label:
+      en_US: Title
+    human_description:
+      en_US: Optional title for the private report.
+    llm_description: Optional concise report title.
+    form: llm
+  - name: output_instructions
+    type: string
+    required: false
+    label:
+      en_US: Output instructions
+    human_description:
+      en_US: Optional instructions for structure, audience, tone, or format.
+    llm_description: Optional report structure, audience, tone, or format requirements.
+    form: llm
+  - name: enable_checkpoints
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Enable checkpoints
+    human_description:
+      en_US: Allow Webhound to pause for user input when a checkpoint is needed.
+    llm_description: Enable only when the user wants interactive research checkpoints.
+    form: llm
+  - name: use_free_run_when_available
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Use included first run
+    human_description:
+      en_US: Use the account's included first run when it is available.
+    llm_description: Prefer the included first run when available.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    summary:
+      type: string
+      description: Short start confirmation or actionable account/billing message.
+    result:
+      type: object
+      description: Complete structured response from Webhound.
+    session_id:
+      type: string
+      description: Identifier used by watch and retrieval tools.
+    url:
+      type: string
+      description: Private Webhound session URL.
+extra:
+  python:
+    source: tools/webhound_start_report.py

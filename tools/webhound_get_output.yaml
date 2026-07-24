@@ -1,0 +1,76 @@
+identity:
+  name: webhound_get_output
+  author: webhoundai
+  label:
+    en_US: Get Webhound Output
+description:
+  human:
+    en_US: Retrieve a completed report, working document, or dataset.
+  llm: >-
+    NO SPEND. Retrieve the polished report, a working document, or dataset rows.
+    Call webhound_watch first and wait for done=true. Do not read or summarize
+    partial working notes while a healthy run is still running unless the user
+    explicitly requests an interim update and allow_partial is true.
+parameters:
+  - name: session_id
+    type: string
+    required: true
+    label:
+      en_US: Session ID
+    human_description:
+      en_US: The completed Webhound session identifier.
+    llm_description: The Webhound session identifier to retrieve.
+    form: llm
+  - name: select
+    type: select
+    required: false
+    default: output
+    options:
+      - value: output
+        label:
+          en_US: Final output
+      - value: working
+        label:
+          en_US: Working document
+      - value: latest
+        label:
+          en_US: Latest document
+    label:
+      en_US: Document selection
+    human_description:
+      en_US: Choose the final output, working document, or latest document.
+    llm_description: Use output for the polished result; working for a named working document.
+    form: llm
+  - name: doc_name
+    type: string
+    required: false
+    label:
+      en_US: Working document name
+    human_description:
+      en_US: Optional document name when selecting working content.
+    llm_description: Optional exact working document name.
+    form: llm
+  - name: allow_partial
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Allow partial output
+    human_description:
+      en_US: Retrieve an interim snapshot before done=true.
+    llm_description: >-
+      Keep false. Set true only when the user explicitly asks for an interim
+      snapshot. Partial output is not final and is not a reason to stop the run.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    summary:
+      type: string
+      description: Concise retrieval summary or wait guidance.
+    result:
+      type: object
+      description: Complete structured output response from Webhound.
+extra:
+  python:
+    source: tools/webhound_get_output.py

@@ -1,0 +1,110 @@
+identity:
+  name: webhound_start_dataset
+  author: webhoundai
+  label:
+    en_US: Start Webhound Dataset
+description:
+  human:
+    en_US: Start a private, long-running sourced dataset with an explicit dollar budget.
+  llm: >-
+    SPEND-BEARING. Start a private long-running dataset with Hound, Webhound's
+    research harness built with DeepSeek V4 Pro and GPT-5.4 across planning,
+    execution, verification, and assembly. Use this for rows, fields, CSV-style
+    outputs, lead lists, directories, or structured extraction. Ask the user to
+    approve the exact budget before calling, then set confirm_spend=true. After
+    starting, use webhound_watch until done=true.
+parameters:
+  - name: prompt
+    type: string
+    required: true
+    label:
+      en_US: Extraction prompt
+    human_description:
+      en_US: The entities, scope, required fields, and source requirements.
+    llm_description: >-
+      The dataset request. Specify entity scope, inclusion rules, fields, and
+      source requirements. Minimum 8 characters.
+    form: llm
+  - name: budget
+    type: number
+    required: true
+    min: 1
+    max: 500
+    precision: 2
+    label:
+      en_US: Maximum budget (USD)
+    human_description:
+      en_US: The user-approved dollar cap for this extraction.
+    llm_description: >-
+      Required user-approved dollar budget from 1 to 500. Budget controls
+      extraction effort and caps financial exposure.
+    form: llm
+  - name: confirm_spend
+    type: boolean
+    required: true
+    label:
+      en_US: User approved budget
+    human_description:
+      en_US: Confirms that the user approved the exact dollar budget.
+    llm_description: >-
+      Set true only after the user explicitly approved the displayed dollar
+      budget. The adapter rejects the call otherwise.
+    form: llm
+  - name: schema_json
+    type: string
+    required: false
+    label:
+      en_US: Dataset schema (JSON)
+    human_description:
+      en_US: Optional JSON object describing fields and their requirements.
+    llm_description: >-
+      Optional valid JSON object describing the requested dataset schema.
+      Do not wrap it in Markdown fences.
+    form: llm
+  - name: title
+    type: string
+    required: false
+    label:
+      en_US: Title
+    human_description:
+      en_US: Optional title for the private dataset.
+    llm_description: Optional concise dataset title.
+    form: llm
+  - name: enable_checkpoints
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Enable checkpoints
+    human_description:
+      en_US: Allow Webhound to pause for user input when a checkpoint is needed.
+    llm_description: Enable only when the user wants interactive research checkpoints.
+    form: llm
+  - name: use_free_run_when_available
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Use included first run
+    human_description:
+      en_US: Use the account's included first run when it is available.
+    llm_description: Prefer the included first run when available.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    summary:
+      type: string
+      description: Short start confirmation or actionable account/billing message.
+    result:
+      type: object
+      description: Complete structured response from Webhound.
+    session_id:
+      type: string
+      description: Identifier used by watch and retrieval tools.
+    url:
+      type: string
+      description: Private Webhound session URL.
+extra:
+  python:
+    source: tools/webhound_start_dataset.py

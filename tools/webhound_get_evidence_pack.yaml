@@ -1,0 +1,78 @@
+identity:
+  name: webhound_get_evidence_pack
+  author: webhoundai
+  label:
+    en_US: Get Webhound Evidence Pack
+description:
+  human:
+    en_US: Retrieve the result and the evidence behind a completed investigation.
+  llm: >-
+    NO SPEND. Retrieve the complete evidence payload for a completed Webhound
+    session: final output, working documents, claim traces, sources, and export
+    links. Use this before serious follow-up analysis. Call webhound_watch first
+    and wait for done=true unless the user explicitly asks for a partial
+    evidence snapshot.
+parameters:
+  - name: session_id
+    type: string
+    required: true
+    label:
+      en_US: Session ID
+    human_description:
+      en_US: The completed Webhound session identifier.
+    llm_description: The Webhound session identifier to retrieve.
+    form: llm
+  - name: include_working_docs
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Include working documents
+    human_description:
+      en_US: Include high-density working material gathered during research.
+    llm_description: Keep true for a complete evidence pack.
+    form: llm
+  - name: include_claims
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Include claim traces
+    human_description:
+      en_US: Include normalized claims and their provenance.
+    llm_description: Keep true for inspectable claim-level support.
+    form: llm
+  - name: include_sources
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Include sources
+    human_description:
+      en_US: Include the source inventory and citation information.
+    llm_description: Keep true for URL-level support.
+    form: llm
+  - name: allow_partial
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Allow partial evidence
+    human_description:
+      en_US: Retrieve an interim evidence snapshot before done=true.
+    llm_description: >-
+      Keep false. Set true only when the user explicitly asks for an interim
+      evidence snapshot. It is not a completed result.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    summary:
+      type: string
+      description: Concise evidence-pack summary or wait guidance.
+    result:
+      type: object
+      description: Complete structured evidence pack from Webhound.
+extra:
+  python:
+    source: tools/webhound_get_evidence_pack.py

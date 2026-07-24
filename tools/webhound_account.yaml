@@ -1,0 +1,25 @@
+identity:
+  name: webhound_account
+  author: webhoundai
+  label:
+    en_US: Webhound Account
+description:
+  human:
+    en_US: Read credits, usage, included-run status, and saved defaults.
+  llm: >-
+    NO SPEND. Read the connected workspace's Webhound credits, recent usage,
+    included first-run status, and defaults. Use this after a user says billing
+    is ready and before retrying a spend-bearing start call.
+parameters: []
+output_schema:
+  type: object
+  properties:
+    summary:
+      type: string
+      description: Concise account-readiness summary.
+    result:
+      type: object
+      description: Complete structured account response from Webhound.
+extra:
+  python:
+    source: tools/webhound_account.py

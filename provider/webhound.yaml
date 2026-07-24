@@ -1,0 +1,34 @@
+identity:
+  author: webhoundai
+  name: webhound
+  label:
+    en_US: Webhound
+  description:
+    en_US: Controllable, inspectable web investigations where a dollar budget defines research effort.
+  icon: icon.svg
+  icon_dark: icon-dark.svg
+  tags:
+    - search
+    - business
+credentials_for_provider:
+  webhound_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: WEBHOUND_KEY
+    placeholder:
+      en_US: Paste this workspace's Webhound API key
+    help:
+      en_US: Create a key for this Dify workspace at webhound.ai/api. Never share a publisher or another workspace's key.
+    url: https://www.webhound.ai/api
+tools:
+  - tools/webhound_start_report.yaml
+  - tools/webhound_start_dataset.yaml
+  - tools/webhound_watch.yaml
+  - tools/webhound_get_output.yaml
+  - tools/webhound_get_evidence_pack.yaml
+  - tools/webhound_help.yaml
+  - tools/webhound_account.yaml
+extra:
+  python:
+    source: provider/webhound.py

@@ -1,0 +1,89 @@
+identity:
+  name: webhound_help
+  author: webhoundai
+  label:
+    en_US: Webhound Help
+description:
+  human:
+    en_US: Explain Webhound budgets, Hound, completion, setup, and troubleshooting.
+  llm: >-
+    NO SPEND. Get current, topic-aware Webhound guidance. Use this instead of
+    guessing about Hound, budget behavior, done=true, reports, datasets,
+    sources, billing, setup, or troubleshooting.
+parameters:
+  - name: topic
+    type: select
+    required: false
+    options:
+      - value: overview
+        label:
+          en_US: Overview
+      - value: hound
+        label:
+          en_US: Hound
+      - value: when_to_use
+        label:
+          en_US: When to use Webhound
+      - value: budget
+        label:
+          en_US: Budgets
+      - value: completion
+        label:
+          en_US: Completion
+      - value: reports
+        label:
+          en_US: Reports
+      - value: datasets
+        label:
+          en_US: Datasets
+      - value: sources_and_claims
+        label:
+          en_US: Sources and claims
+      - value: files
+        label:
+          en_US: Files
+      - value: exports
+        label:
+          en_US: Exports
+      - value: billing
+        label:
+          en_US: Billing
+      - value: free_run
+        label:
+          en_US: Included first run
+      - value: troubleshooting
+        label:
+          en_US: Troubleshooting
+      - value: onboarding
+        label:
+          en_US: Onboarding
+      - value: mcp_setup
+        label:
+          en_US: MCP setup
+    label:
+      en_US: Help topic
+    human_description:
+      en_US: Optional topic for a focused explanation.
+    llm_description: Select the closest topic, or provide a question.
+    form: llm
+  - name: question
+    type: string
+    required: false
+    label:
+      en_US: Question
+    human_description:
+      en_US: Optional specific question about Webhound.
+    llm_description: A specific Webhound question, up to 1,000 characters.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    summary:
+      type: string
+      description: Concise answer to the selected help topic.
+    result:
+      type: object
+      description: Complete structured help response and related guidance.
+extra:
+  python:
+    source: tools/webhound_help.py

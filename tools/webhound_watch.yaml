@@ -1,0 +1,73 @@
+identity:
+  name: webhound_watch
+  author: webhoundai
+  label:
+    en_US: Watch Webhound Session
+description:
+  human:
+    en_US: Read authoritative session status or perform one bounded wait.
+  llm: >-
+    NO SPEND. Check a Webhound run. done=true is the authoritative terminal
+    signal; output_ready=true without done=true can still be intermediate.
+    Healthy budgeted research can run for a long time. Do not force
+    finalization or stop it. Use the returned recommended check-in interval,
+    or set wait_seconds for one bounded wait of at most 60 seconds.
+parameters:
+  - name: session_id
+    type: string
+    required: true
+    label:
+      en_US: Session ID
+    human_description:
+      en_US: The identifier returned by a Webhound start tool.
+    llm_description: The Webhound session identifier to inspect.
+    form: llm
+  - name: wait_seconds
+    type: number
+    required: false
+    default: 0
+    min: 0
+    max: 60
+    precision: 0
+    label:
+      en_US: Bounded wait (seconds)
+    human_description:
+      en_US: Zero checks immediately; 1-60 performs one bounded wait.
+    llm_description: >-
+      Use 0 for an immediate status check. Use 1 to 60 only when a short
+      bounded wait is appropriate; do not poll continuously.
+    form: llm
+  - name: poll_interval_seconds
+    type: number
+    required: false
+    default: 10
+    min: 3
+    max: 30
+    precision: 0
+    label:
+      en_US: Poll interval (seconds)
+    human_description:
+      en_US: Interval used only during a bounded wait.
+    llm_description: Poll interval from 3 to 30 seconds during a bounded wait.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    summary:
+      type: string
+      description: Concise state and next-check guidance.
+    result:
+      type: object
+      description: Complete structured watch response, including alerts and runtime estimate.
+    status:
+      type: string
+      description: Current Webhound session status.
+    done:
+      type: boolean
+      description: Authoritative terminal signal.
+    output_ready:
+      type: boolean
+      description: Whether an output artifact exists; this is not the terminal signal.
+extra:
+  python:
+    source: tools/webhound_watch.py

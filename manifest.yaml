@@ -1,0 +1,29 @@
+version: 0.1.0
+type: plugin
+author: webhoundai
+name: webhound
+label:
+  en_US: Webhound
+description:
+  en_US: Run controllable, inspectable web investigations with an explicit dollar budget for research effort.
+icon: icon.svg
+icon_dark: icon-dark.svg
+repo: https://github.com/WebhoundAI/dify-plugin-webhound
+resource:
+  memory: 268435456
+plugins:
+  tools:
+    - provider/webhound.yaml
+meta:
+  version: 0.0.2
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: "1.14.2"
+created_at: 2026-07-24T05:30:00-07:00
+privacy: PRIVACY.md
+verified: false
