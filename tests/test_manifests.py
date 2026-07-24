@@ -112,6 +112,7 @@ def test_no_webhound_secret_is_committed() -> None:
     for path in ROOT.rglob("*"):
         if (
             path.is_file()
+            and ".git" not in path.parts
             and ".venv" not in path.parts
             and "__pycache__" not in path.parts
             and ".pytest_cache" not in path.parts
