@@ -54,7 +54,7 @@ def test_marketplace_project_structure_and_identity() -> None:
     manifest = load_yaml(ROOT / "manifest.yaml")
     provider = load_yaml(ROOT / "provider/webhound.yaml")
     assert manifest["author"] == "webhoundai"
-    assert manifest["version"] == "0.1.0"
+    assert manifest["version"] == "0.1.1"
     assert manifest["meta"]["version"] == "0.0.2"
     assert manifest["privacy"] == "PRIVACY.md"
     assert provider["identity"]["author"] == manifest["author"]

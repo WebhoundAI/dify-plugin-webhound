@@ -66,7 +66,7 @@ class WebhoundMCPClient:
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
             "MCP-Protocol-Version": MCP_PROTOCOL_VERSION,
-            "User-Agent": "webhound-dify-plugin/0.1.0",
+            "User-Agent": "webhound-dify-plugin/0.1.1",
         }
         timeout = httpx.Timeout(
             timeout_seconds,
