@@ -108,7 +108,7 @@ def test_readme_and_privacy_state_per_workspace_key_boundary() -> None:
 
 
 def test_no_webhound_secret_is_committed() -> None:
-    credential_pattern = re.compile(r"\bwh_(?!test_)[A-Za-z0-9_-]{12,}\b")
+    credential_pattern = re.compile(rb"\bwh_(?!test_)[A-Za-z0-9_-]{12,}\b")
     for path in ROOT.rglob("*"):
         if (
             path.is_file()
@@ -119,7 +119,7 @@ def test_no_webhound_secret_is_committed() -> None:
             and ".ruff_cache" not in path.parts
             and path.suffix not in {".difypkg", ".pyc"}
         ):
-            content = path.read_text(encoding="utf-8")
+            content = path.read_bytes()
             assert credential_pattern.search(content) is None, path
 
 

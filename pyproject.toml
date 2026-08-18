@@ -2,6 +2,16 @@
 testpaths = ["tests"]
 addopts = "-q"
 
+[tool.coverage.run]
+branch = true
+relative_files = true
+source = ["."]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+
 [tool.ruff]
 target-version = "py312"
 line-length = 100

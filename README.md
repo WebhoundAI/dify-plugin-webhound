@@ -80,14 +80,17 @@ Use Python 3.12:
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/pip install -r requirements.txt pytest ruff pyyaml
+.venv/bin/pip install -r requirements-dev.txt
 .venv/bin/ruff check .
-.venv/bin/pytest
+.venv/bin/coverage run -m pytest
+.venv/bin/coverage report -m
 dify plugin package .
 ```
 
 Authenticated remote debugging requires a Dify debug key and a
 workspace-owned `WEBHOUND_KEY`; neither is committed to this project.
+The offline suite enforces 100% line and branch coverage across the plugin's
+Python entry point, provider, MCP client, and tool adapters.
 
 ## Privacy and support
 
